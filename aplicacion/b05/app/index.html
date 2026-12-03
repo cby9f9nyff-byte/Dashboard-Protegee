@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es" data-theme="phosphor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PROTEGE · Panorama de señales · B0.5</title>
+  <link rel="stylesheet" href="/app/styles.css">
+  <script type="module" src="/app/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="chassis">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="46" height="46" rx="12"/>
+          <path d="M11 18v-6h6m14 0h6v6m0 12v6h-6m-14 0h-6v-6"/>
+          <path d="M11 24h7l3-6 5 12 3-6h8"/>
+        </svg>
+        <div>
+          <div class="wordmark"><strong>PROTEGE</strong><span class="project">// MONITOR</span></div>
+          <p>Consola de revisión histórica</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="appearance">
+          <div class="theme-switch" role="group" aria-label="Tema visual">
+            <button id="theme-phosphor" type="button" aria-pressed="true" title="PHOSPHOR TERMINAL">Fósforo</button>
+            <button id="theme-cyan" type="button" aria-pressed="false" title="PETROLEUM CYAN">Cian</button>
+          </div>
+          <details class="appearance-options">
+            <summary>Apariencia</summary>
+            <label><input id="reduce-effects" type="checkbox"> Reducir textura y brillo</label>
+          </details>
+        </div>
+        <button type="button" id="help-button" class="help-button" aria-label="Glosario y ayuda">?</button>
+      </div>
+    </header>
+
+    <div class="navigation-rail">
+      <nav aria-label="Navegación principal">
+        <a data-view="inicio" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10m-8 10v-6h4v6"/></svg>Inicio</a>
+        <a data-view="zonas" href="#zonas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Zonas</a>
+        <a data-view="eventos" href="#eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Eventos</a>
+        <a data-view="telemetria" href="#telemetria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5l3-7 4 14 3-7h3"/></svg>Telemetría</a>
+        <a data-view="calidad" href="#calidad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></svg>Calidad</a>
+        <a data-view="seguimiento" href="#seguimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Seguimiento</a>
+      </nav>
+      <div class="window-switch" role="group" aria-label="Ventana descriptiva">
+        <span>Ventana</span>
+        <button type="button" id="window-24h" aria-label="Últimas 24 horas" aria-pressed="true">24 h</button>
+        <button type="button" id="window-7d" aria-label="Últimos 7 días" aria-pressed="false">7 días</button>
+      </div>
+    </div>
+
+    <main id="contenido" tabindex="-1">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">ESTACIÓN DE MONITOREO</p>
+          <h1 id="view-title" tabindex="-1">Panorama de señales</h1>
+        </div>
+        <span class="beta-label">BETA B0.5</span>
+      </div>
+      <section class="query-panel" aria-label="Contexto y filtros de consulta">
+        <div class="context-strip">
+          <div class="context-info">
+            <span id="cut-label">Corte no disponible</span>
+            <span id="calendar-label"></span>
+            <span id="profile-label">Reglas históricas provisionales</span>
+          </div>
+          <div class="context-actions">
+            <button type="button" id="load-button">Cargar resultado JSON</button>
+            <input id="file-input" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <details id="filters-disclosure" class="filters-disclosure">
+          <summary id="filters-summary">Filtros de consulta</summary>
+          <div class="filter-bar">
+            <label>Origen<select id="source-filter"><option value="">Todos</option></select></label>
+            <label>Cuenta contiene<input id="account-filter" type="search" placeholder="Buscar cuenta…" autocomplete="off"></label>
+            <label>Zona exacta<input id="zone-filter" type="search" placeholder="Ej. 03" autocomplete="off"></label>
+            <label>Técnico de la ventana
+              <select id="technical-filter">
+                <option value="">Todos</option><option value="VERDE">Verde</option>
+                <option value="AMARILLO">Amarillo</option><option value="ROJO">Rojo</option>
+                <option value="SIN_DATOS">No evaluable</option>
+              </select>
+            </label>
+            <button type="button" id="clear-filters">Limpiar todos</button>
+          </div>
+        </details>
+        <div id="active-filters" class="filter-chips" aria-label="Filtros aplicados"></div>
+        <div id="inactive-filters" class="inactive-filters" role="status" hidden></div>
+      </section>
+      <div class="lot-status">
+        <div id="load-status" class="load-status" role="status" aria-live="polite">Fuente de datos no configurada</div>
+        <span id="window-interval">Período sin datos</span>
+      </div>
+      <details class="filters-disclosure refresh-panel">
+        <summary>Actualización de datos</summary>
+        <div class="filter-bar">
+          <label>Intervalo (segundos)<input id="refresh-interval" type="number" min="1" max="3600" step="1" value="10" required></label>
+          <button id="refresh-toggle" type="button">Activar actualización</button>
+          <span id="refresh-check">Última comprobación HTTP: —</span>
+        </div>
+      </details>
+      <div class="lot-status">
+        <span id="refresh-status" role="status">Fuente de datos no configurada</span>
+        <span id="refresh-updated">Última actualización: —</span>
+      </div>
+      <div id="error-box" class="error-box" role="alert" hidden></div>
+      <div id="view-content"><p class="empty">Fuente de datos no configurada</p></div>
+    </main>
+    <footer class="status-footer">
+      <span id="footer-source">Sin instantánea</span>
+      <span>Motor 5.3 · Consulta local</span>
+      <span>Paquete de integración</span>
+    </footer>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading">
+      <div><h2 id="detail-title">Evidencia</h2></div>
+      <button type="button" id="close-dialog" aria-label="Cerrar detalle">Cerrar ×</button>
+    </div>
+    <p id="detail-cut" class="detail-cut" role="status" hidden></p>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>

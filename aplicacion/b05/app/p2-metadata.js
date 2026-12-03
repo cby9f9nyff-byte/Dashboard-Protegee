@@ -1,0 +1,3 @@
+// Generado por analitica/generar_p2.py. Registro de reglas MAE1 empaquetado.
+export const P2_IMPLEMENTATION = Object.freeze({"id": "PROTEGE.MAE1.OPCIONALES", "version": "0.1.0-experimental", "implementation_sha256": "6f30b4ef7e2d3aea77bd0964d2627a579eed9c802cd3a53932ddf4d0daa41a27", "parameters_sha256": "92aef72bf9dfe4103f0e8b975f3b21aaee549fe69522e07237299ceded611fde"});
+export const P2_PARAMETERS = Object.freeze({"MAE1.Z02": {"code": "BUR", "minutes": 60, "yellow_min": 2, "red_min": 3}, "MAE1.Z03": {"code": "BUR", "yellow_min": 2, "red_min": 3}, "MAE1.AC02": {"code": "POW", "yellow_min_7d": 1, "red_min_24h": 2, "red_min_7d": 3}, "MAE1.RED02": {"code": "NSR", "yellow_min_7d": 1, "red_min_24h": 2, "red_min_7d": 3}});

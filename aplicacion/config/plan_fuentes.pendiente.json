@@ -1,0 +1,25 @@
+{
+  "plan_id": "POR_COMPLETAR_CON_SISTEMAS",
+  "status": "PENDING",
+  "source": "PROTEGE_SQL",
+  "time_field": "POR_CONFIRMAR",
+  "verified_at_utc": "",
+  "valid_until_utc": "",
+  "verified_by": "",
+  "evidence": "",
+  "windows": [
+    {
+      "from_sql": "POR_CONFIRMAR",
+      "until_sql": "POR_CONFIRMAR",
+      "tables": [
+        {
+          "name": "p_recepcion",
+          "time_type": "POR_CONFIRMAR",
+          "time_scale": 0
+        }
+      ],
+      "independent_partitions": false,
+      "evidence": ""
+    }
+  ]
+}

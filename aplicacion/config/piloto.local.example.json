@@ -1,0 +1,14 @@
+{
+  "Sql": {
+    "Server": "",
+    "Database": "",
+    "UserId": "protege_dash_ro",
+    "HostNameInCertificate": ""
+  },
+  "SourcePlanPath": "plan_fuentes.local.json",
+  "PilotAuthorizationPath": "autorizacion_tls.local.json",
+  "FromSql": "2026-11-11T16:00:00.000000",
+  "UntilSql": "2026-11-11T17:00:00.000000",
+  "ClockEvidence": "COMPLETAR_REFERENCIA_DE_CONFIRMACION_UTC_MENOS_6_POR_INGENIERIA",
+  "OutputDirectory": "../resultados_locales"
+}

@@ -1,0 +1,17 @@
+{
+  "plan_id": "PILOTO_2026_11_11_1600_1700_POR_REVISAR",
+  "status": "PENDING",
+  "source": "PROTEGE_SQL",
+  "time_field": "rec_tfechahora",
+  "verified_at_utc": "",
+  "valid_until_utc": "",
+  "verified_by": "",
+  "evidence": "",
+  "windows": [{
+    "from_sql": "2026-11-11T16:00:00.000000",
+    "until_sql": "2026-11-11T17:00:00.000000",
+    "tables": [{"name": "p_recepcion", "time_type": "datetime", "time_scale": 3}],
+    "independent_partitions": false,
+    "evidence": ""
+  }]
+}

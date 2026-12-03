@@ -1,0 +1,13 @@
+{
+  "status": "PENDING",
+  "authorization_id": "",
+  "authorized_by": "",
+  "authorized_at_utc": "",
+  "valid_until_utc": "",
+  "evidence": "",
+  "server": "",
+  "database": "",
+  "sql_login": "protege_dash_ro",
+  "select_only_verified": false,
+  "permission_review_reference": ""
+}
